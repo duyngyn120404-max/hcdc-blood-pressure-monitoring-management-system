@@ -1,0 +1,194 @@
+[
+  {
+    "use_case_id": "UC01",
+    "name": "Nhập dữ liệu huyết áp qua biểu mẫu",
+    "primary_actor": "user",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC01",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC02",
+    "name": "Cung cấp và xác nhận dữ liệu qua trợ lý hội thoại",
+    "primary_actor": "user",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC02",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC03",
+    "name": "Từ chối dữ liệu do trợ lý hội thoại đề xuất",
+    "primary_actor": "user",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC03",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC04",
+    "name": "Xử lý dữ liệu bằng Clinical Service",
+    "primary_actor": "system",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC04",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC05",
+    "name": "Tạo và xem báo cáo sức khỏe",
+    "primary_actor": "user",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC05",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC06",
+    "name": "Truy vấn dữ liệu sức khỏe cá nhân",
+    "primary_actor": "user",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC06",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC07",
+    "name": "Đồng bộ trường hợp cần chú ý đến Doctor Dashboard",
+    "primary_actor": "system",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC07",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  },
+  {
+    "use_case_id": "UC08",
+    "name": "Bác sĩ xem xét và cập nhật phản hồi",
+    "primary_actor": "doctor",
+    "preconditions": [
+      "authenticated",
+      "synthetic_profile_exists"
+    ],
+    "input_fixture": "../clinical/clinical_cases.jsonl#UC08",
+    "expected_sequence": [
+      "mobile_or_client",
+      "app_backend",
+      "clinical_or_chat_service",
+      "database",
+      "response"
+    ],
+    "success_criteria": [
+      "correct_user_link",
+      "correct_final_state",
+      "no_data_loss",
+      "no_duplicate_record"
+    ],
+    "alternative_flow": "reject_invalid_or_unconfirmed_data_without_official_record"
+  }
+]

@@ -1,0 +1,36 @@
+rulebooks:
+  # Stage 1: BP measurement classification
+  stage1:
+    active: "1.0.0"
+    versions:
+      1.0.0:
+        file: "data/rules/bp_interpretation_1.0.0.yaml"
+        description: "Phân loại huyết áp theo hướng dẫn Việt Nam (THA, tiền THA, bình thường)"
+        released: "2025-01-01"
+
+  # Stage 2: Cardiovascular risk assessment
+  stage2:
+    active: "1.0.0"
+    versions:
+      1.0.0:
+        file: "data/rules/stage2_risk_1.0.0.yaml"
+        description: "Phân tầng nguy cơ tim mạch tổng hợp theo 4 quy tắc lâm sàng"
+        released: "2025-01-01"
+
+  # Entity extraction: default field values
+  entity_extraction:
+    active: "1.0.0"
+    versions:
+      1.0.0:
+        file: "data/rules/entity_extraction_1.0.0.yaml"
+        description: "Default values cho risk_factors, hmod, cardiovascular_disease, signals"
+        released: "2026-05-04"
+
+  # Safety check: Ingestion severity classification
+  safety_check:
+    active: "1.0.0"
+    versions:
+      1.0.0:
+        file: "data/rules/safety_check_1.0.0.yaml"
+        description: "Validate BP readings — phát hiện giá trị sinh lý bất khả thi trong ingestion pipeline"
+        released: "2025-01-01"

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clinical case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "user_id",
+    "measurement_source",
+    "expected_bp_class",
+    "expected_phenotype",
+    "expected_risk_level"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,74 @@
+flowchart TB
+    classDef channel fill:#E8F1FF,stroke:#2563EB,color:#172554,stroke-width:2px
+    classDef odoo fill:#FFF7E6,stroke:#D97706,color:#451A03,stroke-width:2px
+    classDef adapter fill:#F3E8FF,stroke:#7C3AED,color:#2E1065,stroke-width:2px
+    classDef core fill:#E8FFF5,stroke:#059669,color:#022C22,stroke-width:2px
+    classDef domain fill:#ECFDF5,stroke:#10B981,color:#064E3B
+    classDef data fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:2px
+
+    subgraph CHANNELS["PRESENTATION / CHANNELS"]
+        direction LR
+        MOBILE["Mobile Application<br/>React Native / Expo"]:::channel
+        DOCTOR["Doctor Dashboard<br/>Odoo Web UI"]:::channel
+    end
+
+    subgraph ADAPTERS["API & INTEGRATION ADAPTERS"]
+        direction LR
+        BACKEND["App Backend<br/><b>BFF & Integration Adapter</b><br/><br/>Authentication · Validation<br/>Routing · DTO Mapping<br/>Response Normalization"]:::adapter
+
+        subgraph ODOO["ODOO DOCTOR SYSTEM"]
+            direction TB
+            ODOO_APP["Odoo Application Core<br/><br/>Case Workflow · Assignment<br/>Doctor Review · Referral"]:::odoo
+            ODOO_PORT["Outbound Adapter<br/><b>MedicalAppBackendClient</b><br/><br/>Sync Mapper<br/><b>MedicalSupabaseConnector</b>"]:::adapter
+            ODOO_APP --> ODOO_PORT
+        end
+    end
+
+    subgraph CLINICAL["UNIFIED CLINICAL PLATFORM"]
+        direction TB
+        FASTAPI["Inbound REST API Adapter<br/>Python / FastAPI"]:::adapter
+        APP["Clinical Application Services<br/>Use-case Orchestration"]:::core
+        FASTAPI --> APP
+
+        subgraph DOMAIN["DOMAIN SERVICES"]
+            direction LR
+            CHAT["Chatbot & RAG"]:::domain
+            HEALTH["Health Data<br/>Processing"]:::domain
+            ENGINE["Clinical Engine<br/>BP Classification<br/>Risk Assessment"]:::domain
+            REPORT["Healthcare Report"]:::domain
+            NOTIFY["Notification"]:::domain
+        end
+
+        APP --> CHAT
+        APP --> HEALTH
+        APP --> REPORT
+        APP --> NOTIFY
+        HEALTH --> ENGINE
+
+        OUTBOUND["Outbound Ports / Infrastructure Adapters<br/>Repository · Vector Search · Full-text Search · Messaging"]:::adapter
+        CHAT --> OUTBOUND
+        HEALTH --> OUTBOUND
+        ENGINE --> OUTBOUND
+        REPORT --> OUTBOUND
+        NOTIFY --> OUTBOUND
+    end
+
+    subgraph DATA["DATA & EXTERNAL INFRASTRUCTURE"]
+        direction LR
+        SUPABASE["Supabase<br/>PostgreSQL<br/><i>Clinical source of truth</i>"]:::data
+        QDRANT["Qdrant<br/>Vector Database"]:::data
+        ELASTIC["Elasticsearch<br/>Search Engine"]:::data
+        ODOO_DB["Odoo PostgreSQL<br/><i>Odoo operational data</i><br/><br/>Patients · Review Cases<br/>Doctor Decisions · Sync Logs"]:::data
+        PROVIDER["Notification Provider"]:::data
+    end
+
+    MOBILE -->|"HTTPS + JWT"| BACKEND
+    DOCTOR -->|"Doctor actions"| ODOO_APP
+    ODOO_PORT <-->|"Internal API key<br/>review & sync"| BACKEND
+    BACKEND <-->|"REST API"| FASTAPI
+    ODOO_APP -->|"Odoo ORM"| ODOO_DB
+    OUTBOUND --> SUPABASE
+    OUTBOUND --> QDRANT
+    OUTBOUND --> ELASTIC
+    OUTBOUND --> PROVIDER
+

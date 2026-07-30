@@ -1,0 +1,23 @@
+.o_main_navbar {
+    .o_menu_sections {
+        .o_nav_entry.active,
+        .o_nav_entry.focus,
+        .o_nav_entry.o_medical_active_menu,
+        .o_nav_entry:focus,
+        .dropdown.show > .dropdown-toggle,
+        .dropdown-toggle.o_medical_active_menu,
+        .dropdown-toggle:focus {
+            background-color: #ede9fe;
+            border-color: #7c3aed;
+            color: #5b21b6;
+            font-weight: 600;
+        }
+    }
+
+    .o_navbar_apps_menu .o_app.focus,
+    .o_navbar_apps_menu .o_app.active {
+        background-color: #ede9fe;
+        color: #5b21b6;
+        font-weight: 600;
+    }
+}

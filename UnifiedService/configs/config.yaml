@@ -1,0 +1,29 @@
+app:
+  name: "Health Platform API"
+  version: "1.0.0"
+  environment: "development"
+  debug: false
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+cors:
+  allow_origins: ["*"]
+  allow_credentials: true
+  allow_methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+  allow_headers: ["*"]
+
+database:
+  url: "${DATABASE_URL}"
+
+auth:
+  secret_key: "${SECRET_KEY:change-me-in-production}"
+
+langfuse:
+  enabled: true
+  host: "https://cloud.langfuse.com"
+
+logging:
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  datefmt: "%Y-%m-%dT%H:%M:%S"

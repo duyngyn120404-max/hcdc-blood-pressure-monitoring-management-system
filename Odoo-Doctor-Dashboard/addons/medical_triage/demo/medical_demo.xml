@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="patient_nguyen_van_a" model="res.partner">
+        <field name="name">Nguyen Van A</field>
+        <field name="is_patient">1</field>
+        <field name="external_patient_id">demo-patient-001</field>
+        <field name="medical_id">P001</field>
+        <field name="national_id">001001001001</field>
+        <field name="phone">0901000001</field>
+        <field name="street">Ha Noi</field>
+        <field name="date_of_birth">1959-03-12</field>
+        <field name="gender">male</field>
+        <field name="emergency_contact_name">Nguyen Van B</field>
+        <field name="emergency_contact_phone">0902000001</field>
+        <field name="chronic_diseases">Hypertension, Type 2 Diabetes</field>
+        <field name="allergies">None</field>
+        <field name="current_medications">Amlodipine, Metformin</field>
+        <field name="lifestyle_notes">History of shortness of breath.</field>
+    </record>
+
+    <record id="patient_tran_thi_b" model="res.partner">
+        <field name="name">Tran Thi B</field>
+        <field name="is_patient">1</field>
+        <field name="external_patient_id">demo-patient-002</field>
+        <field name="medical_id">P002</field>
+        <field name="national_id">002002002002</field>
+        <field name="phone">0901000002</field>
+        <field name="street">Da Nang</field>
+        <field name="date_of_birth">1968-07-24</field>
+        <field name="gender">female</field>
+        <field name="emergency_contact_name">Tran Van C</field>
+        <field name="emergency_contact_phone">0902000002</field>
+        <field name="chronic_diseases">Arrhythmia history</field>
+        <field name="allergies">Penicillin</field>
+        <field name="current_medications">Bisoprolol</field>
+    </record>
+
+    <record id="patient_le_van_c" model="res.partner">
+        <field name="name">Le Van C</field>
+        <field name="is_patient">1</field>
+        <field name="external_patient_id">demo-patient-003</field>
+        <field name="medical_id">P003</field>
+        <field name="national_id">003003003003</field>
+        <field name="phone">0901000003</field>
+        <field name="street">Ho Chi Minh City</field>
+        <field name="date_of_birth">1975-01-08</field>
+        <field name="gender">male</field>
+        <field name="emergency_contact_name">Le Thi D</field>
+        <field name="emergency_contact_phone">0902000003</field>
+        <field name="chronic_diseases">Type 2 Diabetes</field>
+        <field name="current_medications">Insulin</field>
+    </record>
+
+    <record id="health_record_nguyen_van_a_critical" model="medical.health.record">
+        <field name="external_health_record_id">demo-health-001</field>
+        <field name="patient_id" ref="patient_nguyen_van_a"/>
+        <field name="measured_at">2026-06-21 08:30:00</field>
+        <field name="heart_rate">112</field>
+        <field name="systolic_bp">170</field>
+        <field name="diastolic_bp">100</field>
+        <field name="temperature">38.5</field>
+        <field name="spo2">88</field>
+        <field name="glucose">185</field>
+        <field name="bmi">27.4</field>
+        <field name="ai_risk_level">critical</field>
+        <field name="ai_confidence">92</field>
+        <field name="ai_label">Possible respiratory distress</field>
+        <field name="ai_summary">SpO2 is low and blood pressure is high.</field>
+        <field name="ai_reason">Patient has low SpO2, elevated blood pressure, fever, and hypertension background.</field>
+        <field name="classified_at">2026-06-21 08:35:00</field>
+    </record>
+
+    <record id="health_record_tran_thi_b_urgent" model="medical.health.record">
+        <field name="external_health_record_id">demo-health-002</field>
+        <field name="patient_id" ref="patient_tran_thi_b"/>
+        <field name="measured_at">2026-06-21 08:45:00</field>
+        <field name="heart_rate">128</field>
+        <field name="systolic_bp">145</field>
+        <field name="diastolic_bp">90</field>
+        <field name="temperature">37.8</field>
+        <field name="spo2">94</field>
+        <field name="glucose">130</field>
+        <field name="bmi">23.1</field>
+        <field name="ai_risk_level">urgent</field>
+        <field name="ai_confidence">88</field>
+        <field name="ai_label">Irregular heart rate risk</field>
+        <field name="ai_summary">Heart rate is abnormally high.</field>
+        <field name="ai_reason">Patient has tachycardia and arrhythmia history.</field>
+        <field name="classified_at">2026-06-21 08:50:00</field>
+    </record>
+
+    <record id="health_record_le_van_c_attention" model="medical.health.record">
+        <field name="external_health_record_id">demo-health-003</field>
+        <field name="patient_id" ref="patient_le_van_c"/>
+        <field name="measured_at">2026-06-21 09:00:00</field>
+        <field name="heart_rate">92</field>
+        <field name="systolic_bp">138</field>
+        <field name="diastolic_bp">86</field>
+        <field name="temperature">36.9</field>
+        <field name="spo2">97</field>
+        <field name="glucose">240</field>
+        <field name="bmi">28.2</field>
+        <field name="ai_risk_level">need_attention</field>
+        <field name="ai_confidence">76</field>
+        <field name="ai_label">High glucose</field>
+        <field name="ai_summary">Glucose is high and needs follow-up.</field>
+        <field name="ai_reason">Patient has diabetes background and high glucose reading.</field>
+        <field name="classified_at">2026-06-21 09:05:00</field>
+    </record>
+
+    <record id="review_case_nguyen_van_a_critical" model="medical.review.case">
+        <field name="name">Critical Review - Nguyen Van A</field>
+        <field name="external_classification_id">demo-classification-001</field>
+        <field name="patient_id" ref="patient_nguyen_van_a"/>
+        <field name="health_record_id" ref="health_record_nguyen_van_a_critical"/>
+        <field name="ai_risk_level">critical</field>
+        <field name="ai_confidence">92</field>
+        <field name="ai_label">Possible respiratory distress</field>
+        <field name="ai_summary">SpO2 is low and blood pressure is high.</field>
+        <field name="ai_reason">Patient has low SpO2, elevated blood pressure, fever, and hypertension background.</field>
+        <field name="classified_at">2026-06-21 08:35:00</field>
+        <field name="state">new</field>
+    </record>
+
+    <record id="review_case_tran_thi_b_urgent" model="medical.review.case">
+        <field name="name">Urgent Review - Tran Thi B</field>
+        <field name="external_classification_id">demo-classification-002</field>
+        <field name="patient_id" ref="patient_tran_thi_b"/>
+        <field name="health_record_id" ref="health_record_tran_thi_b_urgent"/>
+        <field name="ai_risk_level">urgent</field>
+        <field name="ai_confidence">88</field>
+        <field name="ai_label">Irregular heart rate risk</field>
+        <field name="ai_summary">Heart rate is abnormally high.</field>
+        <field name="ai_reason">Patient has tachycardia and arrhythmia history.</field>
+        <field name="classified_at">2026-06-21 08:50:00</field>
+        <field name="state">in_review</field>
+        <field name="assigned_doctor_id" ref="base.user_admin"/>
+        <field name="assigned_at">2026-06-21 09:00:00</field>
+    </record>
+
+    <record id="review_case_le_van_c_attention" model="medical.review.case">
+        <field name="name">Follow-up Review - Le Van C</field>
+        <field name="external_classification_id">demo-classification-003</field>
+        <field name="patient_id" ref="patient_le_van_c"/>
+        <field name="health_record_id" ref="health_record_le_van_c_attention"/>
+        <field name="ai_risk_level">need_attention</field>
+        <field name="ai_confidence">76</field>
+        <field name="ai_label">High glucose</field>
+        <field name="ai_summary">Glucose is high and needs follow-up.</field>
+        <field name="ai_reason">Patient has diabetes background and high glucose reading.</field>
+        <field name="classified_at">2026-06-21 09:05:00</field>
+        <field name="state">new</field>
+    </record>
+
+    <record id="sync_log_demo_success" model="medical.sync.log">
+        <field name="started_at">2026-06-21 09:10:00</field>
+        <field name="finished_at">2026-06-21 09:10:05</field>
+        <field name="status">success</field>
+        <field name="trigger_type">manual</field>
+        <field name="patients_synced">3</field>
+        <field name="health_records_synced">3</field>
+        <field name="cases_created">3</field>
+        <field name="cases_updated">0</field>
+    </record>
+</odoo>

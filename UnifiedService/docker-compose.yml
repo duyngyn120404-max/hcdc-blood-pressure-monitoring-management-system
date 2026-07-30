@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    container_name: health-platform-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+# PostgreSQL  → Supabase (external, no local container)
+# Qdrant      → Qdrant Cloud (external, no local container)
+# Elasticsearch → Elastic Cloud (external, no local container)

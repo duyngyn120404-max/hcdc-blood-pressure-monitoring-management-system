@@ -1,0 +1,84 @@
+version: "1.0.0"
+name: "Stage 2 cardiovascular risk rulebook"
+description: "Cardiovascular risk classification rules for hypertension assessment."
+
+fields:
+  regular_risk_factors:
+    - male
+    - ageOver65
+    - heartRateOver80
+    - overweight
+    - highLDLOrTriglyceride
+    - smoking
+    - environmentalSocioeconomicFactors
+    - menopause
+    - sedentaryLifestyle
+  special_risk_factors:
+    - diabetes
+    - familialHypercholesterolemia
+    - familyHistoryOfHypertension
+    - earlyMenopause
+  hmod_fields:
+    - leftVentricularHypertrophy
+    - brainDamage
+    - heartDamage
+    - kidneyDamage
+    - vascularDamage
+    - ckdStage3
+    - pulsePressureOver60
+  cardiovascular_disease_fields:
+    - coronaryArteryDisease
+    - heartFailure
+    - stroke
+    - peripheralVascularDisease
+    - atrialFibrillation
+    - ckdStage4
+    - ckdStage5
+
+bp_stage_aliases:
+  prehypertension_120_129_70_79:
+    - prehypertension_120_129_70_79
+    - elevated
+  prehypertension_130_139_80_89:
+    - prehypertension_130_139_80_89
+  stage1:
+    - stage1
+    - stage_1
+    - hypertension_stage_1
+  stage2:
+    - stage2
+    - stage_2
+    - hypertension_stage_2
+
+risk_rules:
+  rule3_cvd:
+    condition: "cardiovascular_disease_count >= 1"
+    outcomes:
+      prehypertension_120_129_70_79: "medium"
+      prehypertension_130_139_80_89: "high"
+      stage1: "high"
+      stage2: "very_high"
+      default: "high"
+  rule2_complex:
+    condition: "non_special_rf_count >= 3 OR has_diabetes OR has_hmod"
+    outcomes:
+      prehypertension_120_129_70_79: "medium"
+      prehypertension_130_139_80_89: "medium"
+      stage1: "high"
+      stage2: "very_high"
+      default: "medium"
+  rule1_mild:
+    condition: "non_special_rf_count >= 1 AND non_special_rf_count <= 2"
+    outcomes:
+      prehypertension_120_129_70_79: "low"
+      prehypertension_130_139_80_89: "medium"
+      stage1: "medium"
+      stage2: "high"
+      default: "medium"
+  default:
+    outcomes:
+      prehypertension_120_129_70_79: "low"
+      prehypertension_130_139_80_89: "low"
+      stage1: "medium"
+      stage2: "high"
+      default: "low"

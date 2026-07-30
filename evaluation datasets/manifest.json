@@ -1,0 +1,37 @@
+{
+  "dataset_name": "Chapter 4 synthetic evaluation datasets",
+  "version": "1.0.0",
+  "seed": 20260728,
+  "generated_at": "2026-07-28T00:00:00Z",
+  "contains_real_patient_data": false,
+  "source_rulebooks": {
+    "bp_interpretation": "UnifiedService/data/rules/bp_interpretation_1.0.0.yaml",
+    "risk": "UnifiedService/data/rules/stage2_risk_1.0.0.yaml",
+    "safety": "UnifiedService/data/rules/safety_check_1.0.0.yaml"
+  },
+  "counts": {
+    "clinical": 400,
+    "clinical_phenotype_subset": 240,
+    "clinical_risk_subset": 280,
+    "chatbot": 490,
+    "chatbot_safety_subset": 80,
+    "e2e_use_cases": 8,
+    "e2e_executions": 40,
+    "performance_requests": 8400,
+    "recovery_cases": 150
+  },
+  "sha256": {
+    "chatbot/chatbot_cases.jsonl": "60248b0b5e4744582240538652b14935c9ae7f92234c98cc13ef43bea18e38b9",
+    "chatbot/routing_cases.csv": "dc07916caa5f16dc47e7edb8a936971d592d9ba126678c50a163351c29d1f28d",
+    "chatbot/safety_cases.jsonl": "d03f062be2aba161068396b42381a2f0e13519b51da04cfc7adfa38c624635e4",
+    "chatbot/schema.json": "03102fbb075c4fa96a028911557e1c425c1c21c1a5a8ea27980924b519aa12cf",
+    "clinical/clinical_cases.csv": "9d211e5a46834b5430ae8356032cfbc569795c1d373cf2c47f83ef63eaa4c5cc",
+    "clinical/clinical_cases.jsonl": "d213df31dafe7f2184e40ac85f77c937b4c4df3bedb7768595e97b18aaf2e0bf",
+    "clinical/schema.json": "8d5aa57457bdbd6fb6cd9f4882559e7a7670e68be4a09f3e985103b455f360e9",
+    "e2e/executions.csv": "3addfc508d39bd1a8d20108af7643d7f048268b3acd2f3f197ccf3ac2c6da284",
+    "e2e/use_cases.json": "81b7a51523a7bdcb5582fdc7c858796d69312e979757ce14992dbb76a9591673",
+    "performance/requests.jsonl": "18b4c80a44ef15e72b477aad238592d903c13f0c443eadc24a7da9a5f7dd3939",
+    "performance/workload.json": "55244236bd5bfbc5b6503791c912b6b874381eb33105da699733b9822d1dbab9",
+    "recovery/recovery_cases.jsonl": "be7208f7d840e27e4ccc2dea888bd6813d576c4b8814b768271f130509940860"
+  }
+}

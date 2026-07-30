@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16
+    container_name: odoo-medical-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - odoo-medical-db-data:/var/lib/postgresql/data
+
+  web:
+    image: odoo:18
+    container_name: odoo-medical-web
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons
+      - odoo-medical-web-data:/var/lib/odoo
+
+volumes:
+  odoo-medical-db-data:
+  odoo-medical-web-data:

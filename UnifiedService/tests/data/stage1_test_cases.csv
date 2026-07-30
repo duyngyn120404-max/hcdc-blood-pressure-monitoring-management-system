@@ -1,0 +1,80 @@
+test_case_id,description,patient_id,source,systolic,diastolic,datetime,day_period,position,rested_minutes,device_type,device_validated,expected_bp_category,expected_bp_stage,expected_phenotype,expected_tha_type
+TC_S1_01,Happy: Clinic-only hypertension stage1,P001,OBPM,145,93,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_01,Happy: Clinic-only hypertension stage1,P001,OBPM,147,95,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_02,Happy: Clinic-only hypertension stage2,P002,OBPM,165,105,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage2,unknown,stage_2
+TC_S1_02,Happy: Clinic-only hypertension stage2,P002,OBPM,168,102,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage2,unknown,stage_2
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,OBPM,148,94,2025-01-10 08:00,,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,OBPM,150,96,2025-01-10 08:05,,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,HBPM,138,87,2025-01-04 07:00,morning,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,HBPM,140,88,2025-01-04 07:05,morning,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,HBPM,137,86,2025-01-05 07:00,morning,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,HBPM,139,87,2025-01-05 21:00,evening,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,HBPM,136,85,2025-01-06 07:00,morning,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_03,Happy: Clinic+home sustained hypertension,P003,HBPM,138,86,2025-01-06 21:00,evening,sitting,5.0,upper_arm,True,hypertension,stage1,none,stage_1
+TC_S1_04,Happy: White coat - clinic high home normal,P004,OBPM,152,97,2025-01-10 08:00,,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,OBPM,155,98,2025-01-10 08:05,,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,HBPM,118,74,2025-01-04 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,HBPM,120,75,2025-01-04 07:05,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,HBPM,116,72,2025-01-05 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,HBPM,119,73,2025-01-05 21:00,evening,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,HBPM,117,72,2025-01-06 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_04,Happy: White coat - clinic high home normal,P004,HBPM,120,74,2025-01-06 21:00,evening,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,OBPM,128,82,2025-01-10 08:00,,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,OBPM,130,83,2025-01-10 08:05,,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,HBPM,138,87,2025-01-04 07:00,morning,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,HBPM,140,88,2025-01-04 07:05,morning,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,HBPM,137,86,2025-01-05 07:00,morning,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,HBPM,139,87,2025-01-05 21:00,evening,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,HBPM,136,85,2025-01-06 07:00,morning,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_05,Happy: Masked hypertension - clinic normal home high,P005,HBPM,138,86,2025-01-06 21:00,evening,sitting,5.0,upper_arm,True,hypertension,unknown,masked,hypertension
+TC_S1_06,Happy: Normal BP clinic only,P006,OBPM,115,68,2025-01-10 08:00,,sitting,5.0,,,normal,none,unknown,normal
+TC_S1_06,Happy: Normal BP clinic only,P006,OBPM,113,66,2025-01-10 08:05,,sitting,5.0,,,normal,none,unknown,normal
+TC_S1_07,Happy: Elevated BP clinic only,P007,OBPM,132,82,2025-01-10 08:00,,sitting,5.0,,,elevated,none,unknown,elevated
+TC_S1_07,Happy: Elevated BP clinic only,P007,OBPM,130,80,2025-01-10 08:05,,sitting,5.0,,,elevated,none,unknown,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,OBPM,128,82,2025-01-10 08:00,,sitting,5.0,,,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,HBPM,128,82,2025-01-04 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,HBPM,130,82,2025-01-04 07:05,morning,sitting,5.0,upper_arm,True,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,HBPM,127,81,2025-01-05 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,HBPM,129,83,2025-01-05 21:00,evening,sitting,5.0,upper_arm,True,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,ABPM,132,82,2025-01-10 00:00,night,,,,,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,ABPM,135,84,2025-01-10 00:30,night,,,,,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,ABPM,138,86,2025-01-10 01:00,night,,,,,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,ABPM,140,88,2025-01-10 06:00,day,,,,,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,ABPM,142,90,2025-01-10 06:30,day,,,,,elevated,none,none,elevated
+TC_S1_08,Happy: ABPM preferred over home - ABPM hypertension,P008,ABPM,138,87,2025-01-10 07:00,day,,,,,elevated,none,none,elevated
+TC_S1_09,Happy: Clinic stage2 high BP,P009,OBPM,172,108,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage2,unknown,stage_2
+TC_S1_09,Happy: Clinic stage2 high BP,P009,OBPM,175,110,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage2,unknown,stage_2
+TC_S1_10,Happy: Normal with good home data - no phenotype mismatch,P010,OBPM,112,65,2025-01-10 08:00,,sitting,5.0,upper_arm,True,normal,none,none,normal
+TC_S1_10,Happy: Normal with good home data - no phenotype mismatch,P010,OBPM,110,64,2025-01-10 08:05,,sitting,5.0,upper_arm,True,normal,none,none,normal
+TC_S1_10,Happy: Normal with good home data - no phenotype mismatch,P010,HBPM,108,65,2025-01-04 07:00,morning,sitting,5.0,upper_arm,True,normal,none,none,normal
+TC_S1_10,Happy: Normal with good home data - no phenotype mismatch,P010,HBPM,110,66,2025-01-04 07:05,morning,sitting,5.0,upper_arm,True,normal,none,none,normal
+TC_S1_10,Happy: Normal with good home data - no phenotype mismatch,P010,HBPM,107,64,2025-01-05 07:00,morning,sitting,5.0,upper_arm,True,normal,none,none,normal
+TC_S1_10,Happy: Normal with good home data - no phenotype mismatch,P010,HBPM,109,65,2025-01-05 21:00,evening,sitting,5.0,upper_arm,True,normal,none,none,normal
+TC_S1_11,Edge: Single clinic reading only,P011,OBPM,145,92,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_12,Edge: Clinic sys in stage1 but dia in stage2,P012,OBPM,155,103,2025-01-10 08:00,,sitting,5.0,,,hypertension,unknown,unknown,hypertension
+TC_S1_12,Edge: Clinic sys in stage1 but dia in stage2,P012,OBPM,157,101,2025-01-10 08:05,,sitting,5.0,,,hypertension,unknown,unknown,hypertension
+TC_S1_13,Edge: BP exactly on stage1 threshold 140/90,P013,OBPM,140,90,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_13,Edge: BP exactly on stage1 threshold 140/90,P013,OBPM,140,90,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_14,Edge: BP exactly on stage2 threshold 160/100,P014,OBPM,160,100,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage2,unknown,stage_2
+TC_S1_14,Edge: BP exactly on stage2 threshold 160/100,P014,OBPM,160,100,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage2,unknown,stage_2
+TC_S1_15,Edge: Home data only 1 day - low quality falls back to none,P015,OBPM,145,92,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_15,Edge: Home data only 1 day - low quality falls back to none,P015,OBPM,147,93,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_15,Edge: Home data only 1 day - low quality falls back to none,P015,HBPM,118,74,2025-01-10 07:00,morning,sitting,5.0,upper_arm,True,hypertension,stage1,unknown,stage_1
+TC_S1_16,Edge: Multiple patients in same DataFrame,P016,OBPM,148,94,2025-01-10 08:00,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_16,Edge: Multiple patients in same DataFrame,P016,OBPM,150,96,2025-01-10 08:05,,sitting,5.0,,,hypertension,stage1,unknown,stage_1
+TC_S1_17,Edge: BP 139/89 just below hypertension threshold,P017,OBPM,139,89,2025-01-10 08:00,,sitting,5.0,,,elevated,none,unknown,elevated
+TC_S1_17,Edge: BP 139/89 just below hypertension threshold,P017,OBPM,139,89,2025-01-10 08:05,,sitting,5.0,,,elevated,none,unknown,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,OBPM,158,99,2025-01-10 08:00,,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,OBPM,160,100,2025-01-10 08:05,,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,115,70,2025-01-04 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,117,71,2025-01-04 07:05,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,114,70,2025-01-05 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,116,71,2025-01-05 21:00,evening,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,115,70,2025-01-06 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,118,72,2025-01-06 21:00,evening,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,116,71,2025-01-07 07:00,morning,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_18,Edge: White coat with good home 7-day data,P018,HBPM,117,72,2025-01-07 21:00,evening,sitting,5.0,upper_arm,True,elevated,none,white_coat,elevated
+TC_S1_19,Edge: Elevated clinic 120-139 range,P019,OBPM,125,75,2025-01-10 08:00,,sitting,5.0,,,elevated,none,unknown,elevated
+TC_S1_19,Edge: Elevated clinic 120-139 range,P019,OBPM,127,77,2025-01-10 08:05,,sitting,5.0,,,elevated,none,unknown,elevated
+TC_S1_20,Edge: Clinic sys stage2 but dia normal - take heavier,P020,OBPM,162,88,2025-01-10 08:00,,sitting,5.0,,,hypertension,unknown,unknown,hypertension
+TC_S1_20,Edge: Clinic sys stage2 but dia normal - take heavier,P020,OBPM,164,89,2025-01-10 08:05,,sitting,5.0,,,hypertension,unknown,unknown,hypertension

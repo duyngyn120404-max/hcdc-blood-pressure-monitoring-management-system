@@ -1,0 +1,51 @@
+{
+  "warmup_requests_excluded": true,
+  "function_benchmark": {
+    "functions": [
+      "chat_response",
+      "save_blood_pressure",
+      "clinical_processing",
+      "create_health_report",
+      "fetch_tracking_history",
+      "sync_doctor_dashboard"
+    ],
+    "requests_per_function_per_run": 200,
+    "runs": 5
+  },
+  "concurrency": [
+    {
+      "concurrent_requests": 5,
+      "runs": 5
+    },
+    {
+      "concurrent_requests": 10,
+      "runs": 5
+    },
+    {
+      "concurrent_requests": 25,
+      "runs": 5
+    },
+    {
+      "concurrent_requests": 50,
+      "runs": 5
+    }
+  ],
+  "stability": {
+    "duration_hours": 2,
+    "total_requests": 2400,
+    "mix": [
+      "save_blood_pressure",
+      "clinical_processing",
+      "fetch_tracking_history",
+      "create_health_report"
+    ]
+  },
+  "metrics": [
+    "mean_response_time",
+    "p50",
+    "p95",
+    "success_rate",
+    "error_rate",
+    "throughput"
+  ]
+}

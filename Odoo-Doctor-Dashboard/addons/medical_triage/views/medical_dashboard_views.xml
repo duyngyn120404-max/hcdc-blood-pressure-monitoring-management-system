@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="medical_dashboard_main" model="medical.dashboard">
+        <field name="name">Bảng điều hành đánh giá y khoa</field>
+    </record>
+
+    <record id="view_medical_dashboard_form" model="ir.ui.view">
+        <field name="name">medical.dashboard.form</field>
+        <field name="model">medical.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Đánh giá y khoa" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_sync_now" type="object" string="Đồng bộ ngay" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Đánh giá y khoa</h1>
+                    </div>
+                    <group>
+                        <group string="Trạng thái đồng bộ">
+                            <field name="last_sync_time" readonly="1"/>
+                            <field name="sync_status" widget="badge" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_critical_cases" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="critical_count" widget="statinfo" string="Nguy kịch chờ xử lý"/>
+                        </button>
+                        <button name="action_open_urgent_cases" type="object" class="oe_stat_button" icon="fa-bolt">
+                            <field name="urgent_count" widget="statinfo" string="Khẩn cấp chờ xử lý"/>
+                        </button>
+                        <button name="action_open_need_attention_cases" type="object" class="oe_stat_button" icon="fa-eye">
+                            <field name="need_attention_count" widget="statinfo" string="Cần lưu ý"/>
+                        </button>
+                        <button name="action_open_unassigned_cases" type="object" class="oe_stat_button" icon="fa-user-md">
+                            <field name="unassigned_count" widget="statinfo" string="Chưa phân công"/>
+                        </button>
+                        <button name="action_open_reviewed_today_cases" type="object" class="oe_stat_button" icon="fa-check">
+                            <field name="reviewed_today_count" widget="statinfo" string="Đã đánh giá hôm nay"/>
+                        </button>
+                    </div>
+                    <notebook>
+                        <page string="Ca cần ưu tiên">
+                            <field name="top_case_ids" readonly="1" nolabel="1">
+                                <list string="Ca cần ưu tiên" decoration-danger="ai_risk_level == 'critical'" decoration-warning="ai_risk_level == 'urgent'">
+                                    <field name="patient_id"/>
+                                    <field name="patient_medical_id"/>
+                                    <field name="ai_risk_level" widget="badge"/>
+                                    <field name="ai_confidence"/>
+                                    <field name="ai_summary"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="is_referred" widget="boolean_toggle"/>
+                                    <field name="assigned_doctor_id"/>
+                                    <field name="classified_at"/>
+                                </list>
+                                <form string="Xem nhanh ca ưu tiên" create="0" delete="0" edit="0">
+                                    <header>
+                                        <button name="action_assign_to_me" type="object" string="Tiếp nhận ca" class="btn-secondary" invisible="state != 'new'"/>
+                                        <field name="state" widget="statusbar" statusbar_visible="new,in_review,reviewed"/>
+                                    </header>
+                                    <sheet>
+                                        <div class="oe_title">
+                                            <label for="name"/>
+                                            <h1>
+                                                <field name="name" readonly="1"/>
+                                            </h1>
+                                        </div>
+                                        <group>
+                                            <group string="Thông tin bệnh nhân">
+                                                <field name="patient_id" readonly="1"/>
+                                                <field name="patient_medical_id" readonly="1"/>
+                                                <field name="patient_phone" readonly="1"/>
+                                                <field name="assigned_doctor_id" readonly="1"/>
+                                            </group>
+                                            <group string="Đánh giá nguy cơ">
+                                                <field name="ai_risk_level" widget="badge" readonly="1"/>
+                                                <field name="ai_confidence" readonly="1"/>
+                                                <field name="ai_label" readonly="1"/>
+                                                <field name="classified_at" readonly="1"/>
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Tóm tắt lâm sàng">
+                                                <field name="ai_summary" readonly="1" nolabel="1"/>
+                                                <field name="ai_reason" readonly="1" nolabel="1"/>
+                                            </page>
+                                            <page string="Chỉ số sức khỏe gần nhất">
+                                                <group>
+                                                    <field name="measured_at" readonly="1"/>
+                                                    <field name="heart_rate" readonly="1"/>
+                                                    <field name="systolic_bp" readonly="1"/>
+                                                    <field name="diastolic_bp" readonly="1"/>
+                                                    <field name="temperature" readonly="1"/>
+                                                    <field name="spo2" readonly="1"/>
+                                                    <field name="glucose" readonly="1"/>
+                                                    <field name="bmi" readonly="1"/>
+                                                </group>
+                                            </page>
+                                        </notebook>
+                                        <div class="d-flex justify-content-end mt-3">
+                                            <button name="action_open_patient_detail"
+                                                    type="object"
+                                                    string="Xem hồ sơ bệnh nhân"
+                                                    icon="fa-arrow-right"
+                                                    class="btn-primary"/>
+                                        </div>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_medical_dashboard" model="ir.actions.act_window">
+        <field name="name">Bảng điều hành</field>
+        <field name="res_model">medical.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_medical_dashboard_form"/>
+        <field name="res_id" ref="medical_dashboard_main"/>
+    </record>
+</odoo>

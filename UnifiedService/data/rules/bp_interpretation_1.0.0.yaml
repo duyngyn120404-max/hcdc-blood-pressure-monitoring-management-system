@@ -1,0 +1,252 @@
+version: "1.0.0"
+name: "BP interpretation rulebook"
+language: "vi"
+description: "Blood pressure source selection, thresholds, quality scoring, and phenotype rules."
+
+common_rules:
+  source_priority: ["abpm_24h", "home", "clinic"]
+  thresholds:
+    clinic:
+      description: "Office/clinic blood pressure thresholds."
+      normal:
+        sys_lt: 120
+        dia_lt: 70
+      elevated:
+        sys_range: [120, 139]
+        dia_range: [70, 89]
+      hypertension:
+        sys_ge: 140
+        dia_ge: 90
+      stage:
+        stage1:
+          sys_range: [140, 159]
+          dia_range: [90, 99]
+        stage2:
+          sys_ge: 160
+          dia_ge: 100
+    home:
+      description: "Home blood pressure monitoring thresholds."
+      normal:
+        sys_lt: 120
+        dia_lt: 70
+      elevated:
+        sys_range: [120, 134]
+        dia_range: [70, 84]
+      hypertension:
+        sys_ge: 135
+        dia_ge: 85
+      stage:
+        stage1:
+          sys_range: [135, 154]
+          dia_range: [85, 94]
+        stage2:
+          sys_ge: 155
+          dia_ge: 95
+    abpm_24h:
+      description: "24-hour ambulatory blood pressure thresholds."
+      normal:
+        sys_lt: 120
+        dia_lt: 70
+      elevated:
+        sys_range: [120, 129]
+        dia_range: [70, 79]
+      hypertension:
+        sys_ge: 130
+        dia_ge: 80
+      stage:
+        stage1:
+          sys_range: [130, 154]
+          dia_range: [80, 94]
+        stage2:
+          sys_ge: 155
+          dia_ge: 95
+
+  quality_clinic_minimal:
+    minimum_rules:
+      - if: "clinic_readings_count >= 2 AND clinic_rest_minutes >= 5"
+        level: "high"
+      - if: "clinic_readings_count >= 1"
+        level: "medium"
+      - if: "True"
+        level: "low"
+
+  quality_home:
+    hard_rules:
+      coverage:
+        - if: "num_days >= 7 AND days_with_morning >= 3 AND days_with_evening >= 3"
+          score: 1.0
+          level: "high"
+        - if: "num_days >= 3"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      session_pattern:
+        - if: "pct_sessions_with_pairs >= 0.8"
+          score: 1.0
+          level: "high"
+        - if: "avg_readings_per_session >= 1"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      variability:
+        - if: "has_outlier == False"
+          score: 1.0
+          level: "high"
+        - if: "outlier_count <= 1"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      device_quality:
+        - if: "device_validated == True AND device_type == 'upper_arm'"
+          score: 1.0
+          level: "high"
+        - if: "device_validated == True"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      measurement_condition:
+        - if: "rested_minutes >= 5 AND position == 'sitting'"
+          score: 1.0
+          level: "high"
+        - if: "rested_minutes >= 3"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      completeness:
+        - if: "all_readings_have_sys_dia_timestamp == True"
+          score: 1.0
+          level: "high"
+        - if: "missing_timestamp_only == True"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+    overall_score_formula:
+      weights:
+        coverage: 0.25
+        session_pattern: 0.15
+        variability: 0.15
+        device_quality: 0.15
+        measurement_condition: 0.15
+        completeness: 0.15
+    score_to_level_mapping:
+      high: "score >= 0.8"
+      medium: "score >= 0.55"
+      low: "True"
+
+  quality_abpm_24h:
+    hard_rules:
+      duration:
+        - if: "duration_hours >= 20"
+          score: 1.0
+          level: "high"
+        - if: "duration_hours >= 12"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      valid_readings:
+        - if: "valid_readings >= expected_readings * 0.7"
+          score: 1.0
+          level: "high"
+        - if: "valid_readings >= expected_readings * 0.5"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      day_night_coverage:
+        - if: "has_day_data == True AND has_night_data == True"
+          score: 1.0
+          level: "high"
+        - if: "has_day_data == True OR has_night_data == True"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      interval_quality:
+        - if: "interval_unknown == False AND major_deviation_from_target == False"
+          score: 1.0
+          level: "high"
+        - if: "interval_unknown == False"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+      completeness:
+        - if: "all_readings_have_sys_dia_timestamp_period == True"
+          score: 1.0
+          level: "high"
+        - if: "missing_period_tag_only == True"
+          score: 0.7
+          level: "medium"
+        - if: "True"
+          score: 0.3
+          level: "low"
+    overall_score_formula:
+      weights:
+        duration: 0.25
+        valid_readings: 0.25
+        day_night_coverage: 0.2
+        interval_quality: 0.15
+        completeness: 0.15
+    score_to_level_mapping:
+      high: "score >= 0.8"
+      medium: "score >= 0.55"
+      low: "True"
+
+step1_bp_category:
+  logic:
+    step_1_select_source:
+      selection_policy:
+        - if: "abpm_24h_available == True AND abpm_quality_level != 'low'"
+          selected_source: "abpm_24h"
+        - elif: "home_available == True AND home_quality_level != 'low'"
+          selected_source: "home"
+        - elif: "clinic_available == True"
+          selected_source: "clinic"
+    step_2_apply_thresholds:
+      if_selected_source_abpm_24h:
+        hypertension: "abpm_24h_sys >= 130 OR abpm_24h_dia >= 80"
+        elevated: "(abpm_24h_sys >= 120 OR abpm_24h_dia >= 70) AND (abpm_24h_sys < 130 AND abpm_24h_dia < 80)"
+        normal: "abpm_24h_sys < 120 AND abpm_24h_dia < 70"
+      if_selected_source_home:
+        hypertension: "home_sys >= 135 OR home_dia >= 85"
+        elevated: "(home_sys >= 120 OR home_dia >= 70) AND (home_sys < 135 AND home_dia < 85)"
+        normal: "home_sys < 120 AND home_dia < 70"
+      if_selected_source_clinic:
+        hypertension: "clinic_sys >= 140 OR clinic_dia >= 90"
+        elevated: "(clinic_sys >= 120 OR clinic_dia >= 70) AND (clinic_sys < 140 AND clinic_dia < 90)"
+        normal: "clinic_sys < 120 AND clinic_dia < 70"
+
+step2_bp_stage:
+  logic:
+    stage_source_priority: ["clinic", "home"]
+
+step3_phenotype:
+  logic:
+    step_2_select_out_of_office_source:
+      rules:
+        - if: "abpm_24h_available == True AND abpm_quality_level != 'low'"
+          out_source: "abpm_24h"
+        - elif: "home_available == True AND home_quality_level != 'low'"
+          out_source: "home"
+
+shared_output_contract:
+  bp_category: ["normal", "elevated", "hypertension", "unknown"]
+  bp_stage: ["none", "stage1", "stage2", "unknown"]
+  phenotype: ["none", "white_coat", "masked", "unknown"]

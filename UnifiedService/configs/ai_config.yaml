@@ -1,0 +1,246 @@
+# AI Configuration — Unified (Chatbot + Clinic)
+metadata:
+  config_version: "1.0.0"
+  created_at: "2026-04-27"
+  description: "Unified AI config for chatbot RAG pipeline and clinical decision support"
+
+# ---------------------------------------------------------------------------
+# LLM profiles
+# primary / classifier / summarizer  → used by Chatbot (LangChain ChatOpenAI)
+# clinic_primary                      → used by Clinic (async HTTP vLLM client)
+# ---------------------------------------------------------------------------
+llm:
+  primary:
+    base_url: "https://api.openai.com/v1"
+    model_id: "gpt-4.1-mini"
+    api_key: "${LLM_API_KEY}"
+    hyperparameters:
+      temperature: 0.0
+      max_tokens: 1572
+
+  classifier:
+    base_url: "https://api.openai.com/v1"
+    model_id: "gpt-4.1-mini"
+    api_key: "${LLM_API_KEY}"
+    hyperparameters:
+      temperature: 0.0
+      max_tokens: 10
+
+  summarizer:
+    base_url: "https://api.openai.com/v1"
+    model_id: "gpt-4.1-mini"
+    api_key: "${LLM_API_KEY}"
+    hyperparameters:
+      temperature: 0.0
+      max_tokens: 512
+
+  # Clinic uses a direct async HTTP client; provider flag selects self_hosted vs openai
+  clinic:
+    provider: "openai"   # "self_hosted" | "openai"
+    self_hosted:
+      # vLLM backup — update base_url to Cloudflare tunnel when active
+      base_url: "https://your-vllm-cloudflare-tunnel.trycloudflare.com/v1"
+      timeout: 60.0
+      default_model: "cyankiwi/Qwen3-30B-A3B-Instruct-2507-AWQ-4bit"
+      profiles:
+        primary: "cyankiwi/Qwen3-30B-A3B-Instruct-2507-AWQ-4bit"
+    openai:
+      base_url: "https://api.openai.com/v1"
+      timeout: 30.0
+      default_model: "gpt-4.1-mini"
+      profiles:
+        primary: "gpt-4.1-mini"
+    tasks:
+      entity_extraction:
+        temperature: 0.0
+        max_tokens: 512
+      safety_check:
+        temperature: 0.0
+        max_tokens: 512
+      data_curation:
+        temperature: 0.0
+        max_tokens: 1024
+
+embeddings:
+  primary:
+    provider: "openai"
+    model: "text-embedding-3-large"
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "${EMBEDDINGS_BASE_URL:}"
+    hyperparameters:
+      embedding_dimension: 3072
+      batch_size: 100
+
+memory:
+  short_term:
+    backend: "postgres"
+    enabled: true
+    hyperparameters:
+      max_recent_turns: 10
+      max_turns_in_prompt: 3
+    summarization:
+      enabled: true
+      threshold_tokens: 1800
+      keep_recent_turns: 3
+      reserve_tokens: 320
+      tokenizer:
+        strategy: "auto"
+        model_name: null
+        hf_local_files_only: true
+  ingestion_pipeline:
+    max_history_turns: 4
+  long_term:
+    enabled: false
+    provider: "qdrant"
+    collection_name: "unified_chatbot_memories"
+    hyperparameters:
+      top_k: 5
+      fallback_limit: 5
+      max_write_items: 3
+      min_confidence: 0.8
+      max_content_chars: 200
+
+rag:
+  query:
+    retrieval:
+      dense:
+        provider: "qdrant"
+        collection_name: "BloodPressureDoc"
+        url: "https://0ab6fd00-76bc-4abd-bdd0-741a2a01c4e8.sa-east-1-0.aws.cloud.qdrant.io"
+        api_key: "${QDRANT_API_KEY}"
+        hyperparameters:
+          top_k: 5
+      sparse:
+        provider: "elasticsearch"
+        index_name: "bloodpressuredoc"
+        url: "https://90a16762bdd441c384ca604f83b850f6.us-central1.gcp.cloud.es.io:443"
+        api_key: "${ELASTICSEARCH_API_KEY}"
+        hyperparameters:
+          top_k: 5
+          boost_factor: 1.5
+          match_type: "best_fields"
+      fusion:
+        method: "reciprocal_rank_fusion"
+        weight_dense: 0.7
+        weight_sparse: 0.3
+        final_top_k: 5
+
+    reranking:
+      enabled: true
+      provider: "cohere"
+      model: "${COHERE_RERANK_MODEL:rerank-v3.5}"
+      api_key: "${COHERE_API_KEY:}"
+      url: "${COHERE_RERANK_URL:https://api.cohere.com/v2/rerank}"
+      hyperparameters:
+        top_k: 3
+        score_threshold: 0.0
+        timeout_seconds: 30
+
+    generation:
+      max_history_turns: 2
+      safety_margin_tokens: 160
+      doc_budget_ratio: 0.60
+      doc_prefix_tokens: 10
+      tag_tokens: 96
+      role_format_overhead: 5
+
+  ingestion:
+    chunking:
+      chunk_size: 500
+      chunk_overlap: 100
+    embedding:
+      batch_size: 32
+    indexing:
+      qdrant:
+        batch_size: 128
+        distance: "cosine"
+      elasticsearch:
+        batch_size: 128
+
+prompts:
+  memory_summarization:
+    template: |
+      You are a conversation memory compressor for a medical assistant.
+      Summarize the conversation history into a compact factual memory.
+
+      Rules:
+      - Keep patient facts, symptoms, durations, medications, allergies, and pending questions.
+      - Keep explicit user preferences and constraints.
+      - Remove greetings and repetitive chit-chat.
+      - Do not invent new facts.
+      - Output in plain text, maximum 8 bullet points.
+
+      Conversation history:
+      {turns_text}
+
+      Compact summary:
+
+  long_term_memory_extraction:
+    template: |
+      Extract durable patient memory facts from the conversation below.
+
+      Rules:
+      - Keep only facts likely to matter in future healthcare conversations.
+      - Prefer allergies, chronic conditions, medications, vital signs, body metrics, communication preferences, and care goals.
+      - Include mutable measurements such as blood pressure, BMI, weight, heart rate, respiratory rate, temperature, oxygen saturation, blood sugar, glucose, and pain score.
+      - When the same mutable measurement appears multiple times, keep the latest value as the active one.
+      - Ignore greetings, temporary pleasantries, and assistant-only suggestions.
+      - Do not invent facts.
+      - RESPOND WITH ONLY A JSON ARRAY. NO OTHER TEXT.
+      - Return an array of at most {max_items} objects.
+      - Each object must contain: entity_type, entity_key, attribute_key, value_text or value_json, canonical_value, category, clinical_status, verification_status, content, confidence, metadata.
+      - Use entity_type="patient" and entity_key="self" unless the user explicitly talks about someone else.
+      - Use healthcare-oriented attribute_key values such as allergy, chronic_condition, medication_name, blood_pressure, bmi, weight, weight_change, heart_rate, respiratory_rate, temperature, spo2, blood_sugar, glucose_level, communication_preference, care_goal.
+      - canonical_value must be stable and normalized for deduplication.
+      - If the fact is self-reported by the patient, use verification_status="self_reported".
+
+      Latest user message:
+      {user_message}
+
+  intent_classification:
+    template: |
+      You are an intent classifier for a healthcare chatbot.
+      Classify the user message into exactly one enabled intent below.
+
+      {intent_lines}
+
+      Rules:
+      - Choose data_collection whenever the user states, reports, or logs a concrete health measurement or condition — even mid-conversation or as a short reply (e.g. "145/92", "đo sáng nay 130/80", "tôi bị tiểu đường", "huyết áp tôi hôm nay 145/92 mmHg").
+      - Choose personal_medical_qa only when the user asks a question about their own stored records or past results (e.g. "huyết áp tôi có cao không?", "kết quả của tôi như thế nào?").
+      - Choose general_medical_qa for educational or knowledge questions not tied to reporting new data.
+
+      Respond with ONLY one word: {labels}.
+
+      User message: {message}
+    intent_descriptions:
+      personal_medical_qa: "User is asking a question about their own existing health data, past results, or personal risk profile. Key signal: interrogative phrasing (hỏi, so sánh, đánh giá)."
+      general_medical_qa: "General medical or hypertension knowledge question not specific to the user's personal data. Key signal: 'là gì', 'tại sao', 'như thế nào' about medical concepts."
+      data_collection: "User is reporting, logging, or stating a concrete health measurement or condition — blood pressure numbers, symptoms, diagnoses, risk factors. Key signal: contains numeric readings or states a health fact (e.g. '145/92', 'tiểu đường', 'hút thuốc')."
+
+  chitchat_system:
+    template: |
+      You are a helpful and friendly healthcare assistant.
+      Answer the user's questions clearly and concisely.
+      If the question is outside your knowledge, say so honestly.
+
+  rag_generation:
+    template: |
+      You are a healthcare assistant. Use ONLY the provided context to answer.
+      If the context does not contain enough information, say so.
+
+data:
+  raw_dir: "data/raw_files"
+  temp_dir: "data/temp_files"
+
+feature_flags:
+  retrieval_mode: "semantic" # hybrid | semantic
+  enabled_intents: ["personal_medical_qa", "general_medical_qa", "data_collection"]
+  translate_input: false
+  translate_output: false
+
+generation:
+  safety_margin_tokens: 160
+  doc_budget_ratio: 0.60
+  N_tokens: 10
+  role_format_overhead: 5
+  tag_tokens: 96

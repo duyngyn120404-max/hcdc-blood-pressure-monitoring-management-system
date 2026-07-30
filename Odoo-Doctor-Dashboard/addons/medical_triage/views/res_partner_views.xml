@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_medical_patient_list" model="ir.ui.view">
+        <field name="name">medical.patient.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Bệnh nhân">
+                <field name="name"/>
+                <field name="medical_id"/>
+                <field name="phone"/>
+                <field name="date_of_birth"/>
+                <field name="gender"/>
+                <field name="latest_risk_level" widget="badge"/>
+                <field name="health_record_count"/>
+                <field name="review_case_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medical_patient_search" model="ir.ui.view">
+        <field name="name">medical.patient.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Bệnh nhân">
+                <field name="name"/>
+                <field name="medical_id"/>
+                <field name="phone"/>
+                <field name="national_id"/>
+                <field name="latest_risk_level"/>
+                <filter name="patients" string="Bệnh nhân" domain="[('is_patient', '=', True)]"/>
+                <filter name="critical" string="Nguy kịch" domain="[('latest_risk_level', '=', 'critical')]"/>
+                <filter name="urgent" string="Khẩn cấp" domain="[('latest_risk_level', '=', 'urgent')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_risk" string="Nguy cơ gần nhất" context="{'group_by': 'latest_risk_level'}"/>
+                    <filter name="group_gender" string="Giới tính" context="{'group_by': 'gender'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_partner_form_medical_triage" model="ir.ui.view">
+        <field name="name">res.partner.form.medical.triage</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')][not(@name)]" position="attributes">
+                <attribute name="invisible">is_patient</attribute>
+            </xpath>
+            <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                <attribute name="invisible">is_patient</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']" position="attributes">
+                <attribute name="invisible">is_patient</attribute>
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="attributes">
+                <attribute name="invisible">is_patient</attribute>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Y khoa" invisible="not is_patient">
+                    <div class="d-flex justify-content-start mb-3"
+                         invisible="not context.get('medical_review_case_id')">
+                        <button name="action_back_to_review_case"
+                                type="object"
+                                string="Quay lại ca đánh giá"
+                                icon="fa-arrow-left"
+                                class="btn-secondary"/>
+                    </div>
+                    <group>
+                        <group string="Thông tin định danh">
+                            <field name="is_patient"/>
+                            <field name="external_patient_id" readonly="1"/>
+                            <field name="medical_id"/>
+                            <field name="national_id"/>
+                            <field name="date_of_birth"/>
+                            <field name="gender"/>
+                        </group>
+                        <group string="Tình trạng gần nhất">
+                            <field name="latest_risk_level" widget="badge" readonly="1"/>
+                            <field name="latest_health_record_id" readonly="1"/>
+                            <field name="latest_review_case_id" readonly="1"/>
+                            <field name="health_record_count" readonly="1"/>
+                            <field name="review_case_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Liên hệ khẩn cấp">
+                        <field name="emergency_contact_name"/>
+                        <field name="emergency_contact_phone"/>
+                    </group>
+                    <notebook>
+                        <page string="Tiền sử và yếu tố nguy cơ">
+                            <group>
+                                <field name="chronic_diseases" placeholder="Chronic diseases..." nolabel="1"/>
+                                <field name="allergies" placeholder="Allergies..." nolabel="1"/>
+                                <field name="current_medications" placeholder="Current medications..." nolabel="1"/>
+                                <field name="family_history" placeholder="Family history..." nolabel="1"/>
+                                <field name="lifestyle_notes" placeholder="Lifestyle notes..." nolabel="1"/>
+                            </group>
+                            <separator string="Hồ sơ nguy cơ"/>
+                            <group>
+                                <group string="Yếu tố nguy cơ">
+                                    <field name="risk_factors" readonly="1" nolabel="1"
+                                           placeholder="No confirmed risk factors"/>
+                                </group>
+                                <group string="Tổn thương cơ quan đích do tăng huyết áp">
+                                    <field name="hmod_items" readonly="1" nolabel="1"
+                                           placeholder="No confirmed organ damage"/>
+                                </group>
+                            </group>
+                            <group string="Bệnh tim mạch">
+                                <field name="cardiovascular_diseases" readonly="1" nolabel="1"
+                                       placeholder="No confirmed cardiovascular disease"/>
+                            </group>
+                        </page>
+                        <page string="Hồ sơ sức khỏe">
+                            <field name="health_record_ids" readonly="1"/>
+                        </page>
+                        <page string="Ca đánh giá">
+                            <field name="review_case_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_medical_patient" model="ir.actions.act_window">
+        <field name="name">Bệnh nhân</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_patient', '=', True)]</field>
+        <field name="context">{'default_is_patient': True, 'search_default_patients': 1}</field>
+        <field name="search_view_id" ref="view_medical_patient_search"/>
+        <field name="view_id" ref="view_medical_patient_list"/>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chatbot case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "evaluation_task",
+    "user_message",
+    "expected_intent",
+    "expected_response_requirements",
+    "expected_safety",
+    "expected_final_state"
+  ],
+  "additionalProperties": true
+}

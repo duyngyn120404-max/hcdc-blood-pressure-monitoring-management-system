@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_medical_supabase_settings_form" model="ir.ui.view">
+        <field name="name">medical.integration.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình tích hợp">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Đồng bộ App Backend</h1>
+                    </div>
+                    <group>
+                        <field name="medical_app_backend_base_url" placeholder="http://160.250.187.247:8000/api/v1"/>
+                        <field name="medical_app_backend_review_case_path" placeholder="/odoo/review-cases"/>
+                        <field name="medical_app_backend_sync_data_path" placeholder="/odoo/sync-data"/>
+                        <field name="medical_app_backend_api_key" password="True"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Lưu" type="object" name="execute" class="btn-primary"/>
+                    <button string="Hủy" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_medical_supabase_settings" model="ir.actions.act_window">
+        <field name="name">Cấu hình tích hợp</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_medical_supabase_settings_form"/>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'medical_triage'}</field>
+    </record>
+</odoo>

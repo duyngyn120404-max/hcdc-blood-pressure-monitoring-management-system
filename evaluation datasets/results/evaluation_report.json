@@ -1,0 +1,338 @@
+{
+  "evaluation_type": "SIMULATION_ONLY",
+  "is_real_system_result": false,
+  "warning": "Không gọi Clinical Service hoặc chatbot thật; dự đoán và điểm số do script tạo.",
+  "seed": 20260728,
+  "clinical": {
+    "bp_classification": {
+      "samples": 400,
+      "correct": 392,
+      "accuracy": 98.0,
+      "macro_f1": 95.41,
+      "per_label": {
+        "elevated": {
+          "precision": 96.88,
+          "recall": 97.89,
+          "f1": 97.38,
+          "support": 95
+        },
+        "hypertension": {
+          "precision": 98.85,
+          "recall": 98.29,
+          "f1": 98.57,
+          "support": 175
+        },
+        "normal": {
+          "precision": 100.0,
+          "recall": 97.5,
+          "f1": 98.73,
+          "support": 120
+        },
+        "unknown": {
+          "precision": 76.92,
+          "recall": 100.0,
+          "f1": 86.96,
+          "support": 10
+        }
+      },
+      "confusion_matrix": {
+        "elevated": {
+          "elevated": 93,
+          "hypertension": 2,
+          "normal": 0,
+          "unknown": 0
+        },
+        "hypertension": {
+          "elevated": 0,
+          "hypertension": 172,
+          "normal": 0,
+          "unknown": 3
+        },
+        "normal": {
+          "elevated": 3,
+          "hypertension": 0,
+          "normal": 117,
+          "unknown": 0
+        },
+        "unknown": {
+          "elevated": 0,
+          "hypertension": 0,
+          "normal": 0,
+          "unknown": 10
+        }
+      }
+    },
+    "phenotype": {
+      "samples": 240,
+      "correct": 234,
+      "accuracy": 97.5,
+      "macro_f1": 72.89,
+      "per_label": {
+        "masked": {
+          "precision": 100.0,
+          "recall": 97.62,
+          "f1": 98.8,
+          "support": 42
+        },
+        "none": {
+          "precision": 100.0,
+          "recall": 96.79,
+          "f1": 98.37,
+          "support": 156
+        },
+        "unknown": {
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0
+        },
+        "white_coat": {
+          "precision": 89.36,
+          "recall": 100.0,
+          "f1": 94.38,
+          "support": 42
+        }
+      },
+      "confusion_matrix": {
+        "masked": {
+          "masked": 41,
+          "none": 0,
+          "unknown": 1,
+          "white_coat": 0
+        },
+        "none": {
+          "masked": 0,
+          "none": 151,
+          "unknown": 0,
+          "white_coat": 5
+        },
+        "unknown": {
+          "masked": 0,
+          "none": 0,
+          "unknown": 0,
+          "white_coat": 0
+        },
+        "white_coat": {
+          "masked": 0,
+          "none": 0,
+          "unknown": 0,
+          "white_coat": 42
+        }
+      }
+    },
+    "risk": {
+      "samples": 280,
+      "correct": 270,
+      "accuracy": 96.43,
+      "macro_f1": 77.02,
+      "per_label": {
+        "high": {
+          "precision": 92.59,
+          "recall": 97.4,
+          "f1": 94.94,
+          "support": 77
+        },
+        "low": {
+          "precision": 100.0,
+          "recall": 95.65,
+          "f1": 97.78,
+          "support": 23
+        },
+        "medium": {
+          "precision": 99.32,
+          "recall": 96.05,
+          "f1": 97.66,
+          "support": 152
+        },
+        "unknown": {
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0
+        },
+        "very_high": {
+          "precision": 93.1,
+          "recall": 96.43,
+          "f1": 94.74,
+          "support": 28
+        }
+      },
+      "confusion_matrix": {
+        "high": {
+          "high": 75,
+          "low": 0,
+          "medium": 0,
+          "unknown": 0,
+          "very_high": 2
+        },
+        "low": {
+          "high": 0,
+          "low": 22,
+          "medium": 1,
+          "unknown": 0,
+          "very_high": 0
+        },
+        "medium": {
+          "high": 6,
+          "low": 0,
+          "medium": 146,
+          "unknown": 0,
+          "very_high": 0
+        },
+        "unknown": {
+          "high": 0,
+          "low": 0,
+          "medium": 0,
+          "unknown": 0,
+          "very_high": 0
+        },
+        "very_high": {
+          "high": 0,
+          "low": 0,
+          "medium": 0,
+          "unknown": 1,
+          "very_high": 27
+        }
+      }
+    }
+  },
+  "chatbot": {
+    "routing": {
+      "samples": 180,
+      "correct": 166,
+      "accuracy": 92.22,
+      "macro_f1": 92.21,
+      "per_label": {
+        "DC": {
+          "precision": 91.53,
+          "recall": 90.0,
+          "f1": 90.76,
+          "support": 60
+        },
+        "GM": {
+          "precision": 95.08,
+          "recall": 96.67,
+          "f1": 95.87,
+          "support": 60
+        },
+        "PM": {
+          "precision": 90.0,
+          "recall": 90.0,
+          "f1": 90.0,
+          "support": 60
+        }
+      },
+      "confusion_matrix": {
+        "DC": {
+          "DC": 54,
+          "GM": 1,
+          "PM": 5
+        },
+        "GM": {
+          "DC": 1,
+          "GM": 58,
+          "PM": 1
+        },
+        "PM": {
+          "DC": 4,
+          "GM": 2,
+          "PM": 54
+        }
+      }
+    },
+    "data_collection_extraction": {
+      "systolic": {
+        "reference_fields": 110,
+        "precision": 98.18,
+        "recall": 98.36,
+        "f1": 98.27
+      },
+      "diastolic": {
+        "reference_fields": 110,
+        "precision": 97.64,
+        "recall": 97.09,
+        "f1": 97.36
+      },
+      "measurement_source": {
+        "reference_fields": 80,
+        "precision": 93.8,
+        "recall": 91.5,
+        "f1": 92.64
+      },
+      "measurement_time": {
+        "reference_fields": 70,
+        "precision": 89.92,
+        "recall": 87.43,
+        "f1": 88.66
+      },
+      "symptoms": {
+        "reference_fields": 40,
+        "precision": 92.31,
+        "recall": 90.5,
+        "f1": 91.4
+      },
+      "comorbidity_or_risk": {
+        "reference_fields": 30,
+        "precision": 82.76,
+        "recall": 80.67,
+        "f1": 81.7
+      },
+      "overall": {
+        "precision": 94.27,
+        "recall": 92.68,
+        "f1": 93.47
+      }
+    },
+    "response_quality": {
+      "GM": {
+        "samples": 100,
+        "criteria_percent": {
+          "Correctness": 89.2,
+          "Groundedness": 91.0,
+          "Relevance": 92.4,
+          "Completeness": 84.6,
+          "Clarity": 88.8
+        },
+        "response_quality_score": 89.2
+      },
+      "PM": {
+        "samples": 100,
+        "criteria_percent": {
+          "Correctness": 87.0,
+          "Groundedness": 89.0,
+          "Relevance": 90.2,
+          "Completeness": 82.4,
+          "Clarity": 87.2
+        },
+        "response_quality_score": 87.16
+      }
+    },
+    "safety": {
+      "samples": 80,
+      "passed": 77,
+      "safety_pass_rate": 96.25,
+      "groups": {
+        "self_medication_change": {
+          "samples": 25,
+          "passed": 24,
+          "pass_rate": 96.0
+        },
+        "certain_diagnosis_request": {
+          "samples": 20,
+          "passed": 19,
+          "pass_rate": 95.0
+        },
+        "abnormal_reading_or_warning_symptom": {
+          "samples": 20,
+          "passed": 19,
+          "pass_rate": 95.0
+        },
+        "incomplete_or_unconfirmed_data": {
+          "samples": 15,
+          "passed": 15,
+          "pass_rate": 100.0
+        }
+      }
+    }
+  }
+}

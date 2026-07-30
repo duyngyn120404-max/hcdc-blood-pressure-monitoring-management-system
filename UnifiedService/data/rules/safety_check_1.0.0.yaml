@@ -1,0 +1,10 @@
+version: "1.0.0"
+name: "Ingestion safety check rulebook"
+description: "Physiological bounds for blood pressure readings."
+
+bp_validation:
+  systolic_min: 40
+  systolic_max: 300
+  diastolic_min: 30
+  diastolic_max: 200
+  min_pulse_pressure: 10

@@ -1,0 +1,35 @@
+risk_factors:
+  diabetes: false
+  smoking: false
+  overweight: false
+  heartRateOver80: false
+  highLDLOrTriglyceride: false
+  familialHypercholesterolemia: false
+  familyHistoryOfHypertension: false
+  earlyMenopause: false
+  menopause: false
+  sedentaryLifestyle: false
+  environmentalSocioeconomicFactors: false
+
+hmod:
+  leftVentricularHypertrophy: false
+  brainDamage: false
+  heartDamage: false
+  kidneyDamage: false
+  vascularDamage: false
+  ckdStage3: false
+  pulsePressureOver60: false
+
+cardiovascular_disease:
+  coronaryArteryDisease: false
+  heartFailure: false
+  stroke: false
+  peripheralVascularDisease: false
+  atrialFibrillation: false
+  ckdStage4: false
+  ckdStage5: false
+
+signals:
+  uncertainty: false
+  negation: false
+  temporal: []

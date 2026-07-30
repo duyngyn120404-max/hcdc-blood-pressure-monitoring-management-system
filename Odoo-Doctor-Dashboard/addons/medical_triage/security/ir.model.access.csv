@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_medical_health_record_doctor,medical.health.record.doctor,model_medical_health_record,medical_triage.group_medical_doctor,1,0,0,0
+access_medical_health_record_admin,medical.health.record.admin,model_medical_health_record,medical_triage.group_medical_admin,1,1,1,1
+access_medical_review_case_doctor,medical.review.case.doctor,model_medical_review_case,medical_triage.group_medical_doctor,1,1,0,0
+access_medical_review_case_admin,medical.review.case.admin,model_medical_review_case,medical_triage.group_medical_admin,1,1,1,1
+access_medical_sync_log_doctor,medical.sync.log.doctor,model_medical_sync_log,medical_triage.group_medical_doctor,1,0,1,0
+access_medical_sync_log_admin,medical.sync.log.admin,model_medical_sync_log,medical_triage.group_medical_admin,1,1,1,1
+access_medical_dashboard_doctor,medical.dashboard.doctor,model_medical_dashboard,medical_triage.group_medical_doctor,1,1,0,0
+access_medical_dashboard_admin,medical.dashboard.admin,model_medical_dashboard,medical_triage.group_medical_admin,1,1,1,1

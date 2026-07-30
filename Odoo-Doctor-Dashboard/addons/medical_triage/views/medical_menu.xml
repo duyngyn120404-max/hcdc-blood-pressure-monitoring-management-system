@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_medical_review_case" model="ir.actions.act_window">
+        <field name="name">Ca đánh giá</field>
+        <field name="res_model">medical.review.case</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_medical_review_case_search"/>
+        <field name="context">{'search_default_critical': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_medical_triage_root"
+        name="Đánh giá y khoa"
+        web_icon="medical_triage,static/description/icon.png"
+        sequence="20"
+        groups="medical_triage.group_medical_doctor,medical_triage.group_medical_admin"
+    />
+
+    <menuitem
+        id="menu_medical_review_case"
+        name="Ca đánh giá"
+        parent="menu_medical_triage_root"
+        action="action_medical_review_case"
+        sequence="20"
+        groups="medical_triage.group_medical_doctor,medical_triage.group_medical_admin"
+    />
+
+    <menuitem
+        id="menu_medical_dashboard"
+        name="Bảng điều hành"
+        parent="menu_medical_triage_root"
+        action="action_medical_dashboard"
+        sequence="10"
+        groups="medical_triage.group_medical_doctor,medical_triage.group_medical_admin"
+    />
+
+    <menuitem
+        id="menu_medical_patient"
+        name="Bệnh nhân"
+        parent="menu_medical_triage_root"
+        action="action_medical_patient"
+        sequence="20"
+        groups="medical_triage.group_medical_doctor,medical_triage.group_medical_admin"
+    />
+
+    <menuitem
+        id="menu_medical_health_record"
+        name="Hồ sơ sức khỏe"
+        parent="menu_medical_triage_root"
+        action="action_medical_health_record"
+        sequence="30"
+        groups="medical_triage.group_medical_doctor,medical_triage.group_medical_admin"
+    />
+
+    <menuitem
+        id="menu_medical_configuration"
+        name="Cấu hình"
+        parent="menu_medical_triage_root"
+        sequence="90"
+        groups="medical_triage.group_medical_admin"
+    />
+
+    <menuitem
+        id="menu_medical_supabase_settings"
+        name="Cấu hình đồng bộ"
+        parent="menu_medical_configuration"
+        action="action_medical_supabase_settings"
+        sequence="10"
+        groups="medical_triage.group_medical_admin"
+    />
+</odoo>
