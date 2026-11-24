@@ -2,6 +2,8 @@
 
 Monorepo for the HCDC blood pressure monitoring and management system.
 
+This monorepo consolidates the project's original separate repositories (mobile app, backend, AI service, Odoo dashboard) into one for easier sharing.
+
 ## Components
 
 - `MobileLifestyle/` — mobile application and application backend
